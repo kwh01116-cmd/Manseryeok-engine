@@ -1,5 +1,7 @@
 # Manseryeok-engine — current execution handoff
 
+**엔진 트랙 E7.** 고정 코드 `e75d24a1055304f896f329b73ae379c639d83bc0`. 복원본의 `engine.mjs`에서 검증한 핸들을 한 번 열고, 동기 호출에서 기본 `READ_MODEL` 또는 기존 E6 `AUDIT`을 선택한다. 승인 팩으로 독립 복원·반복 호출 6단계와 기존 E6 지문 28건을 확인했다. 경량 JSON은 대표 세 조회에서 82.7~85.3% 작았다. 전체 회귀 1,255/1,255, M2·Lab·합성 KASI Chromium 통과. [SDK](contracts/ENGINE_E7_SDK_V01.md) · [경량 계약](contracts/ENGINE_E7_READ_MODEL_V01.md) · [실행 기록](engineering/ENGINE_E7_EXECUTION_20261202.md)
+
 **엔진 트랙 E6.** 검증 코드 `336de8aec49ca392f610ad969074887cd99878b6`. 명시 시각·두 시점·최대 366일의 원국과 운 관계를 조회한다. 기존 E5는 중첩 원본대로 읽고, 신규 `candidates[i]`에서 원국별 시계·운 구간·관계·변화·목적별 상태를 읽는다. 입춘의 연·월 대안을 연동하며, 일부 자료 부족에서도 가능한 층을 반환한다. [Schema 및 실행 API](contracts/ENGINE_E6_API_V01.md) · [기존 결과·복원·성능](engineering/ENGINE_E6_EXECUTION_20261123.md)
 
 **엔진 트랙 E5.** 실행 코드 `f288bbfb3a638e2e2817cf3c37767447718532e7`. 선택형 E5는 기존 E3 전체와 격국 v2, 조후 v2, 통관 원국 경로, 목적별 비교를 함께 제공한다. 기존 E1 억부 순위는 그대로다. 실제 격국 성패·통관 효력·최종 용신과 희기 순위는 미결정이다. 배포팀은 `candidates[i].features`의 정책·상태·근거를 참조한다. [실행 계약](contracts/ENGINE_E5_API_V01.md) · [출생·문헌 검증 및 패키지](engineering/ENGINE_E5_EXECUTION_20261122.md)
