@@ -1,4 +1,4 @@
-import { E3_CORE_SELECTION, E3_SELECTION, loadEngineE3, validateE3Selection } from './e3.mjs';
+import { createEngineE3, E3_CORE_SELECTION, E3_SELECTION, loadEngineE3, validateE3Selection } from './e3.mjs';
 import { validateLocalM3SeasonalJudgments } from '../kasi/local-m3-evidence.mjs';
 import { PATTERN_V2_POLICY_ID, PATTERN_V2_VERSION, evaluatePatternV2 } from '../../dist/e5/patternV2.js';
 import { CLIMATE_V2_POLICY_ID, CLIMATE_V2_VERSION, CLIMATE_V2_SOURCES, evaluateClimateV2 } from '../../dist/e5/climateV2.js';
@@ -119,7 +119,14 @@ function project(e3, selection) {
 
 /** The only public calculation entry accepts a birth request, never an issued-result-shaped JSON. */
 export async function loadEngineE5({ dataDirectory }) {
-  const engine = await loadEngineE3({ dataDirectory });
+  return withEngineE3(await loadEngineE3({ dataDirectory }));
+}
+
+export function createEngineE5(loaded) {
+  return withEngineE3(createEngineE3(loaded));
+}
+
+function withEngineE3(engine) {
   return Object.freeze({ calculate(birth, selection) {
     validateE5Selection(selection);
     return project(engine.calculate(birth, selection.e3), selection);

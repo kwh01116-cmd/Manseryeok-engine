@@ -1,0 +1,1987 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manseryeok Engine E7 READ_MODEL",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "manseryeok-engine-e7-read-model-v1"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "selection": {
+      "type": "object"
+    },
+    "clockPolicyId": {
+      "enum": [
+        "KR_API_PUBLISHED_KST_MODERN_1988_POST_DST_V1",
+        "KR_API_PUBLISHED_KST_MODERN_1989_2027_NO_DST_V2"
+      ]
+    },
+    "query": {
+      "$ref": "#/$defs/query"
+    },
+    "status": {
+      "enum": [
+        "AVAILABLE",
+        "PARTIAL",
+        "LIMIT_EXCEEDED",
+        "NATAL_UNAVAILABLE"
+      ]
+    },
+    "hold": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hasTimeAlternatives": {
+      "type": "boolean"
+    },
+    "relationshipRows": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8192
+    },
+    "limitationCodes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scopes": {
+      "type": "object",
+      "properties": {
+        "relationshipRowsPerResponse": {
+          "const": 8192
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "relationshipRowsPerResponse",
+        "effects"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "birth": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultRef": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "profileId",
+            "status",
+            "resultRef"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object"
+        },
+        "features": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "birth",
+        "query",
+        "features"
+      ],
+      "additionalProperties": false
+    },
+    "birth": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculation": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "holds": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "conditionals": { "type": "array", "items": { "type": "object" } },
+        "timeResolution": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "status",
+        "calculation",
+        "holds",
+        "conditionals",
+        "timeResolution",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      },
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "identity",
+    "selection",
+    "clockPolicyId",
+    "query",
+    "status",
+    "hold",
+    "hasTimeAlternatives",
+    "relationshipRows",
+    "limitationCodes",
+    "scopes",
+    "coverage",
+    "birth",
+    "sources",
+    "candidates"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~]|~[01])*)$"
+    },
+    "localMinute": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "sdkProfileId": {
+          "const": "ENGINE-PARITY-E7-V01"
+        },
+        "sdkVersion": {
+          "const": "0.1.0"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "manifestSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dataPackSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dataPackId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataPackVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sdkProfileId",
+        "sdkVersion",
+        "sourceRevision",
+        "manifestSha256",
+        "dataPackSha256",
+        "dataPackId",
+        "dataPackVersion"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "AS_OF"
+            },
+            "asOf": {
+              "$ref": "#/$defs/localMinute"
+            }
+          },
+          "required": [
+            "kind",
+            "asOf"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "COMPARE",
+                "RANGE"
+              ]
+            },
+            "from": {
+              "$ref": "#/$defs/localMinute"
+            },
+            "to": {
+              "$ref": "#/$defs/localMinute"
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "natalCandidateRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pillars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "year",
+                  "month",
+                  "day",
+                  "hour"
+                ]
+              },
+              "stem": {
+                "enum": [
+                  "甲",
+                  "乙",
+                  "丙",
+                  "丁",
+                  "戊",
+                  "己",
+                  "庚",
+                  "辛",
+                  "壬",
+                  "癸"
+                ]
+              },
+              "branch": {
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              }
+            },
+            "required": [
+              "role",
+              "stem",
+              "branch"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "seasonal": {
+          "type": "object"
+        },
+        "classifications": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "chartContext": {
+          "type": "object"
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "hiddenStems": {
+              "$ref": "#/$defs/feature"
+            },
+            "twelveStages": {
+              "$ref": "#/$defs/feature"
+            },
+            "relations": {
+              "$ref": "#/$defs/feature"
+            },
+            "gongmang": {
+              "$ref": "#/$defs/feature"
+            },
+            "sinsal": {
+              "$ref": "#/$defs/feature"
+            },
+            "strength": {
+              "$ref": "#/$defs/feature"
+            },
+            "eokbu": {
+              "$ref": "#/$defs/feature"
+            },
+            "climate": {
+              "$ref": "#/$defs/feature"
+            },
+            "pattern": {
+              "$ref": "#/$defs/feature"
+            },
+            "patternRules": {
+              "$ref": "#/$defs/feature"
+            },
+            "patternAssessmentV2": {
+              "$ref": "#/$defs/feature"
+            },
+            "climateAssessmentV2": {
+              "$ref": "#/$defs/feature"
+            },
+            "tongguanAssessment": {
+              "$ref": "#/$defs/feature"
+            },
+            "purposeComparison": {
+              "$ref": "#/$defs/feature"
+            }
+          },
+          "required": [
+            "hiddenStems",
+            "twelveStages",
+            "relations",
+            "gongmang",
+            "sinsal",
+            "strength",
+            "eokbu",
+            "climate",
+            "pattern",
+            "patternRules",
+            "patternAssessmentV2",
+            "climateAssessmentV2",
+            "tongguanAssessment",
+            "purposeComparison"
+          ],
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {}
+            },
+            "required": [
+              "id",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/period"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pair"
+          }
+        },
+        "triads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/triad"
+          }
+        },
+        "triadGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/triadGroup"
+          }
+        },
+        "timeContexts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/context"
+          },
+          "maxItems": 128
+        },
+        "dayunEvidence": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "natalFactRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "purposeStatuses": {
+          "type": "object",
+          "properties": {
+            "EOKBU": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resultRef": {
+                  "$ref": "#/$defs/pointer"
+                }
+              },
+              "required": [
+                "status",
+                "policyId",
+                "policyVersion",
+                "resultRef"
+              ],
+              "additionalProperties": false
+            },
+            "CLIMATE": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resultRef": {
+                  "$ref": "#/$defs/pointer"
+                }
+              },
+              "required": [
+                "status",
+                "policyId",
+                "policyVersion",
+                "resultRef"
+              ],
+              "additionalProperties": false
+            },
+            "PATTERN": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resultRef": {
+                  "$ref": "#/$defs/pointer"
+                }
+              },
+              "required": [
+                "status",
+                "policyId",
+                "policyVersion",
+                "resultRef"
+              ],
+              "additionalProperties": false
+            },
+            "TONGGUAN": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policyVersion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resultRef": {
+                  "$ref": "#/$defs/pointer"
+                }
+              },
+              "required": [
+                "status",
+                "policyId",
+                "policyVersion",
+                "resultRef"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "EOKBU",
+            "CLIMATE",
+            "PATTERN",
+            "TONGGUAN"
+          ],
+          "additionalProperties": false
+        },
+        "diagnostics": {
+          "type": "object",
+          "properties": {
+            "tongguan": {
+              "type": "object"
+            },
+            "climate": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tongguan",
+            "climate"
+          ],
+          "additionalProperties": false
+        },
+        "selection": {
+          "$ref": "#/$defs/selection"
+        },
+        "observationSummary": {
+          "$ref": "#/$defs/summary"
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/comparison"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "natalCandidateRef",
+        "pillars",
+        "seasonal",
+        "classifications",
+        "chartContext",
+        "analysis",
+        "evidence",
+        "positions",
+        "periods",
+        "pairs",
+        "triads",
+        "triadGroups",
+        "timeContexts",
+        "dayunEvidence",
+        "natalFactRefs",
+        "purposeStatuses",
+        "diagnostics",
+        "selection",
+        "observationSummary",
+        "comparison"
+      ],
+      "additionalProperties": false
+    },
+    "feature": {
+      "type": "object",
+      "properties": {
+        "featureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {},
+        "factRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "limitationCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "featureId",
+        "availability",
+        "policyId",
+        "policyVersion",
+        "result",
+        "factRefs",
+        "limitationCodes"
+      ],
+      "additionalProperties": false
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "periodRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stem": {
+          "enum": [
+            "甲",
+            "乙",
+            "丙",
+            "丁",
+            "戊",
+            "己",
+            "庚",
+            "辛",
+            "壬",
+            "癸"
+          ]
+        },
+        "branch": {
+          "enum": [
+            "子",
+            "丑",
+            "寅",
+            "卯",
+            "辰",
+            "巳",
+            "午",
+            "未",
+            "申",
+            "酉",
+            "戌",
+            "亥"
+          ]
+        },
+        "fromInclusive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/localMinute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toExclusive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/localMinute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nominalConvention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "yearLabel": {
+          "type": "integer"
+        },
+        "boundaries": {
+          "type": "object",
+          "properties": {
+            "opensAt": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "closesAt": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "opensAt",
+            "closesAt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "periodRef",
+        "stem",
+        "branch",
+        "fromInclusive",
+        "toExclusive",
+        "nominalConvention",
+        "boundaries"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "enum": [
+            "NATAL",
+            "DAEUN",
+            "SEYUN",
+            "MONTHLY"
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "year",
+                "month",
+                "day",
+                "hour"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positionRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instanceKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "periodRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pointer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stem": {
+          "enum": [
+            "甲",
+            "乙",
+            "丙",
+            "丁",
+            "戊",
+            "己",
+            "庚",
+            "辛",
+            "壬",
+            "癸"
+          ]
+        },
+        "branch": {
+          "enum": [
+            "子",
+            "丑",
+            "寅",
+            "卯",
+            "辰",
+            "巳",
+            "午",
+            "未",
+            "申",
+            "酉",
+            "戌",
+            "亥"
+          ]
+        },
+        "stemTenGod": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hiddenStems": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "twelveGrowth": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "factRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        }
+      },
+      "required": [
+        "layer",
+        "role",
+        "positionRef",
+        "instanceKey",
+        "periodRef",
+        "stem",
+        "branch",
+        "factRefs"
+      ],
+      "additionalProperties": false
+    },
+    "pair": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shapeKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orientation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "positionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "effectStatus": {
+          "const": "NOT_EVALUATED"
+        }
+      },
+      "required": [
+        "key",
+        "shapeKey",
+        "category",
+        "kind",
+        "orientation",
+        "symbols",
+        "positionRefs",
+        "ruleId",
+        "sourceRefs",
+        "effectStatus"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "enum": [
+        "NATAL_NATAL",
+        "NATAL_TRANSIT",
+        "TRANSIT_TRANSIT"
+      ]
+    },
+    "triad": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "definitionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "enum": [
+            "SANHE",
+            "SANHUI"
+          ]
+        },
+        "namedElement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "THREE_DISTINCT_MEMBERS",
+            "TWO_DISTINCT_MEMBERS"
+          ]
+        },
+        "distinctMemberCount": {
+          "enum": [
+            2,
+            3
+          ]
+        },
+        "partialKind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "branch": {
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "positionRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/pointer"
+                }
+              }
+            },
+            "required": [
+              "branch",
+              "positionRefs"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "missingBranches": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "子",
+              "丑",
+              "寅",
+              "卯",
+              "辰",
+              "巳",
+              "午",
+              "未",
+              "申",
+              "酉",
+              "戌",
+              "亥"
+            ]
+          }
+        },
+        "natalCompletion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "includesNewNatalCompletion": {
+          "type": "boolean"
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "effectStatus": {
+          "const": "NOT_EVALUATED"
+        }
+      },
+      "required": [
+        "key",
+        "category",
+        "definitionId",
+        "family",
+        "namedElement",
+        "state",
+        "distinctMemberCount",
+        "partialKind",
+        "members",
+        "missingBranches",
+        "natalCompletion",
+        "includesNewNatalCompletion",
+        "ruleId",
+        "policyId",
+        "sourceRefs",
+        "effectStatus"
+      ],
+      "additionalProperties": false
+    },
+    "triadGroup": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "THREE_DISTINCT_MEMBERS",
+            "TWO_DISTINCT_MEMBERS"
+          ]
+        },
+        "triadRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "state",
+        "triadRefs"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "natalCandidateRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeContextRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asOf": {
+          "$ref": "#/$defs/localMinute"
+        },
+        "clockPolicyId": {
+          "enum": [
+            "KR_API_PUBLISHED_KST_MODERN_1988_POST_DST_V1",
+            "KR_API_PUBLISHED_KST_MODERN_1989_2027_NO_DST_V2"
+          ]
+        },
+        "clockPolicyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "birthRelation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "layers": {
+          "type": "object",
+          "properties": {
+            "DAEUN": {
+              "$ref": "#/$defs/layer"
+            },
+            "SEYUN": {
+              "$ref": "#/$defs/layer"
+            },
+            "MONTHLY": {
+              "$ref": "#/$defs/layer"
+            }
+          },
+          "required": [
+            "DAEUN",
+            "SEYUN",
+            "MONTHLY"
+          ],
+          "additionalProperties": false
+        },
+        "unavailableLayers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DAEUN",
+              "SEYUN",
+              "MONTHLY"
+            ]
+          }
+        },
+        "limitationCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "observations": {
+          "$ref": "#/$defs/observations"
+        }
+      },
+      "required": [
+        "natalCandidateRef",
+        "timeContextRef",
+        "asOf",
+        "clockPolicyId",
+        "clockPolicyVersion",
+        "birthRelation",
+        "assumptions",
+        "layers",
+        "unavailableLayers",
+        "limitationCodes",
+        "observations"
+      ],
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "layer": {
+          "enum": [
+            "DAEUN",
+            "SEYUN",
+            "MONTHLY"
+          ]
+        },
+        "policyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "periodRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pointer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "factRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missingData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "limitationCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kisanEvent": {
+          "type": "object"
+        },
+        "calendarYearPillar": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "stem": {
+                  "enum": [
+                    "甲",
+                    "乙",
+                    "丙",
+                    "丁",
+                    "戊",
+                    "己",
+                    "庚",
+                    "辛",
+                    "壬",
+                    "癸"
+                  ]
+                },
+                "branch": {
+                  "enum": [
+                    "子",
+                    "丑",
+                    "寅",
+                    "卯",
+                    "辰",
+                    "巳",
+                    "午",
+                    "未",
+                    "申",
+                    "酉",
+                    "戌",
+                    "亥"
+                  ]
+                }
+              },
+              "required": [
+                "stem",
+                "branch"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "layer",
+        "policyId",
+        "policyVersion",
+        "status",
+        "periodRef",
+        "factRefs",
+        "ruleRefs",
+        "sourceRefs",
+        "missingData",
+        "limitationCodes"
+      ],
+      "additionalProperties": false
+    },
+    "observations": {
+      "type": "object",
+      "properties": {
+        "policyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PARTIAL",
+            "OBSERVED",
+            "OBSERVED_NO_RELATIONS"
+          ]
+        },
+        "dayMaster": {
+          "enum": [
+            "甲",
+            "乙",
+            "丙",
+            "丁",
+            "戊",
+            "己",
+            "庚",
+            "辛",
+            "壬",
+            "癸"
+          ]
+        },
+        "unavailableLayers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DAEUN",
+              "SEYUN",
+              "MONTHLY"
+            ]
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitationCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "natalPositionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "transitPositionRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "pairRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "triadRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        }
+      },
+      "required": [
+        "policyId",
+        "policyVersion",
+        "status",
+        "dayMaster",
+        "unavailableLayers",
+        "sourceRefs",
+        "limitationCodes",
+        "natalPositionRefs",
+        "transitPositionRefs",
+        "pairRefs",
+        "triadRefs"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "AS_OF"
+            },
+            "timeContextRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pointer"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "timeContextRefs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "COMPARE"
+            },
+            "leftTimeContextRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pointer"
+              }
+            },
+            "rightTimeContextRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pointer"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "leftTimeContextRefs",
+            "rightTimeContextRefs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "RANGE"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fromInclusive": {
+                    "$ref": "#/$defs/localMinute"
+                  },
+                  "toExclusive": {
+                    "$ref": "#/$defs/localMinute"
+                  },
+                  "timeContextRefs": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/pointer"
+                    }
+                  }
+                },
+                "required": [
+                  "fromInclusive",
+                  "toExclusive",
+                  "timeContextRefs"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "kind",
+            "segments"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "groups": {
+      "type": "object",
+      "properties": {
+        "common": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "possible": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        }
+      },
+      "required": [
+        "common",
+        "possible"
+      ],
+      "additionalProperties": false
+    },
+    "observationSummary": {
+      "type": "object",
+      "properties": {
+        "pairRefs": {
+          "$ref": "#/$defs/groups"
+        },
+        "triadGroupRefs": {
+          "$ref": "#/$defs/groups"
+        },
+        "uninspectedLayers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DAEUN",
+              "SEYUN",
+              "MONTHLY"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pairRefs",
+        "triadGroupRefs",
+        "uninspectedLayers"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/observationSummary"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/observationSummary"
+            },
+            "to": {
+              "$ref": "#/$defs/observationSummary"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fromInclusive": {
+                "$ref": "#/$defs/localMinute"
+              },
+              "toExclusive": {
+                "$ref": "#/$defs/localMinute"
+              },
+              "pairRefs": {
+                "$ref": "#/$defs/groups"
+              },
+              "triadGroupRefs": {
+                "$ref": "#/$defs/groups"
+              },
+              "uninspectedLayers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "DAEUN",
+                    "SEYUN",
+                    "MONTHLY"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "fromInclusive",
+              "toExclusive",
+              "pairRefs",
+              "triadGroupRefs",
+              "uninspectedLayers"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "COMPARED",
+            "PARTIAL",
+            "NOT_COMPARABLE"
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diff"
+          }
+        },
+        "pairObservationRefs": {
+          "type": "object",
+          "properties": {
+            "added": {
+              "$ref": "#/$defs/groups"
+            },
+            "ended": {
+              "$ref": "#/$defs/groups"
+            },
+            "maintained": {
+              "$ref": "#/$defs/groups"
+            }
+          },
+          "required": [
+            "added",
+            "ended",
+            "maintained"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "alternatives",
+        "pairObservationRefs"
+      ],
+      "additionalProperties": false
+    },
+    "diff": {
+      "type": "object",
+      "properties": {
+        "policyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "natalCandidateRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "COMPARED",
+            "PARTIAL"
+          ]
+        },
+        "unobservedLayers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DAEUN",
+              "SEYUN",
+              "MONTHLY"
+            ]
+          }
+        },
+        "effectStatus": {
+          "const": "NOT_EVALUATED"
+        },
+        "leftTimeContextRef": {
+          "$ref": "#/$defs/pointer"
+        },
+        "rightTimeContextRef": {
+          "$ref": "#/$defs/pointer"
+        },
+        "addedRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "endedRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "maintainedRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pointer"
+          }
+        },
+        "uncomparable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "side": {
+                "enum": [
+                  "BEFORE",
+                  "AFTER"
+                ]
+              },
+              "pairRef": {
+                "$ref": "#/$defs/pointer"
+              },
+              "missingLayers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "DAEUN",
+                    "SEYUN",
+                    "MONTHLY"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "side",
+              "pairRef",
+              "missingLayers"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "triadChanges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "UNCOMPARABLE",
+                  "MAINTAINED",
+                  "ADDED",
+                  "ENDED",
+                  "CHANGED"
+                ]
+              },
+              "beforeRef": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "afterRef": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unobservedLayers": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "DAEUN",
+                    "SEYUN",
+                    "MONTHLY"
+                  ]
+                }
+              },
+              "observedMembersSame": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "status",
+              "beforeRef",
+              "afterRef",
+              "unobservedLayers",
+              "observedMembersSame"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "changedLayers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "layer": {
+                "enum": [
+                  "DAEUN",
+                  "SEYUN",
+                  "MONTHLY"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "UNCOMPARABLE",
+                  "PERIOD_INSTANCE_CHANGED"
+                ]
+              },
+              "beforePeriodRef": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "afterPeriodRef": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/pointer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "layer",
+              "status",
+              "beforePeriodRef",
+              "afterPeriodRef"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "policyId",
+        "policyVersion",
+        "natalCandidateRef",
+        "status",
+        "unobservedLayers",
+        "effectStatus",
+        "leftTimeContextRef",
+        "rightTimeContextRef",
+        "addedRefs",
+        "endedRefs",
+        "maintainedRefs",
+        "uncomparable",
+        "triadChanges",
+        "changedLayers"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

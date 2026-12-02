@@ -1,4 +1,4 @@
-import {loadApiOnlyServerEngine,validateApiOnlyServerRequest,validateApiOnlyServerResult} from '../server/engine.mjs';
+import {createApiOnlyServerEngine,loadApiOnlyServerEngine,validateApiOnlyServerRequest,validateApiOnlyServerResult} from '../server/engine.mjs';
 import {E1_SELECTION,projectEngineE1,validateE1Selection} from './e1.mjs';
 import {projectTemporal} from './e2-temporal.mjs';
 import {SINSAL_PROFILE_ID,SINSAL_VERSION,calculateSinsalV1} from '../../dist/e2/sinsalV1.js';
@@ -187,7 +187,12 @@ export function projectEngineE2(existing,selection){
   return projectSelected(existing,selection,null);
 }
 export async function loadEngineE2({dataDirectory}){
-  const engine=await loadApiOnlyServerEngine({dataDirectory});
+  return withServerEngine(await loadApiOnlyServerEngine({dataDirectory}));
+}
+export function createEngineE2(loaded){
+  return withServerEngine(createApiOnlyServerEngine(loaded));
+}
+function withServerEngine(engine){
   return Object.freeze({calculate(birth,selection){
     validateE2Selection(selection);
     const {executable,pending}=prepareE2Birth(birth);

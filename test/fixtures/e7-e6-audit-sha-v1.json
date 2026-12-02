@@ -1,0 +1,181 @@
+{
+  "sourceRevision": "336de8aec49ca392f610ad969074887cd99878b6",
+  "codeManifestSha256": "caafc50e178cf37fba4f8e0fe621a1521314bb51f4b111227efd8024976856d7",
+  "dataPackSha256": "a2bfbf35aff7bb8b11aef277a7be8d5ea5204c786a9142649bec23d27dfd289a",
+  "encoding": "JSON_STRINGIFY_UTF8_NO_TRAILING_NEWLINE",
+  "additionalCases": [
+    {
+      "id": "PARTIAL_FUTURE_COMPARE",
+      "fromCase": "PARTIAL_FUTURE_RANGE",
+      "queryKind": "COMPARE",
+      "status": "PARTIAL",
+      "relationshipRows": 23,
+      "sha256": "440bc5bda33ea962ba7c63dadf117660e90315b8cd58a9ac3211a80818f6356e",
+      "diff": { "ended": 0, "uncomparable": 4 }
+    }
+  ],
+  "rows": [
+    {
+      "id": "MONTH_DIFF",
+      "status": "AVAILABLE",
+      "relationshipRows": 53,
+      "sha256": "224996c382d087001d0a65ed770c5f6de996cb77e1a6dc717a4d5180f53a1a19"
+    },
+    {
+      "id": "SAME_TIME_MIDNIGHT_BIRTH",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "8ed2cb144b7a49fca8981ad5627fe5e4b14f8e2e971845408ee7056156872dcc"
+    },
+    {
+      "id": "SAME_TIME_NOON_BIRTH",
+      "status": "PARTIAL",
+      "relationshipRows": 10,
+      "sha256": "44a4706d59a290d84933a04e339cd53f9f8d589600b9da675503f18f57c969fe"
+    },
+    {
+      "id": "SAME_DAY_MASTER_OTHER_BIRTH",
+      "status": "PARTIAL",
+      "relationshipRows": 12,
+      "sha256": "2f3b79dad0700b4133a3f3b9831675999cabba1ec49e19fa4dbf869be5db9185"
+    },
+    {
+      "id": "LICHUN_BEFORE",
+      "status": "PARTIAL",
+      "relationshipRows": 13,
+      "sha256": "8a2638a7a0ebef9b88b655a958ba7621d4eaa610b64be83505cc6b3e4e3058f0"
+    },
+    {
+      "id": "LICHUN_EXACT",
+      "status": "PARTIAL",
+      "relationshipRows": 24,
+      "sha256": "ba5e78f6a5622845851360192bf7a3e861cb8254f60eabc206d4b5634a1cae78"
+    },
+    {
+      "id": "COHERENT_REPEAT",
+      "status": "PARTIAL",
+      "relationshipRows": 48,
+      "sha256": "edd901cf6bbb4f75c7d914309c1ed8c077099f674c1274f953090dc63c1c3bd6"
+    },
+    {
+      "id": "LICHUN_AFTER",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "79a518c6c65bd2b2bc6208e5e10795b21a518f78312619418cbb5f2e52b32926"
+    },
+    {
+      "id": "MONTH_JIE_BEFORE",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "c0e3a37cf784986d448d50a7bcd29550d56ffb4fe07576ebcbd5ec7a17ee84ac"
+    },
+    {
+      "id": "MONTH_JIE_EXACT",
+      "status": "PARTIAL",
+      "relationshipRows": 22,
+      "sha256": "82e7516fb856a74ba563877f9b3e7b17618be517e53f753c506091089e728812"
+    },
+    {
+      "id": "MONTH_JIE_AFTER",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "0fcf89e10777d414c842f217f943319cfabed909336652bf0db46ed9cb06bbf9"
+    },
+    {
+      "id": "DAEUN_BEFORE",
+      "status": "AVAILABLE",
+      "relationshipRows": 14,
+      "sha256": "f7b9884a8ec1ae0434c743a8d82078f7832ba270a549a1296d1b18fdc45fa1c4"
+    },
+    {
+      "id": "DAEUN_EXACT",
+      "status": "AVAILABLE",
+      "relationshipRows": 20,
+      "sha256": "caec5c54e8c78838e1bdbbf0126d6167d7fa14c85fef08bfcc2ae96ea83e0d69"
+    },
+    {
+      "id": "DAEUN_AFTER",
+      "status": "AVAILABLE",
+      "relationshipRows": 20,
+      "sha256": "3c576a783521a73627f7eef1368ee4734f439ea74a53522f41fa6654231a8d8c"
+    },
+    {
+      "id": "DAEUN_IN_RANGE",
+      "status": "AVAILABLE",
+      "relationshipRows": 34,
+      "sha256": "e3eb8090083fbc310bb8ad39c6c182564b39ca34c970bff7b42f7caa9d0f2fa0"
+    },
+    {
+      "id": "PRE_BIRTH",
+      "status": "AVAILABLE",
+      "relationshipRows": 10,
+      "sha256": "5f148f213367c4b3f9db21e0a09de306ea82601030a7e644d73be7f5dd8cfa2d"
+    },
+    {
+      "id": "TWO_NATAL_PARENTS",
+      "status": "PARTIAL",
+      "relationshipRows": 19,
+      "sha256": "8ef26f281cc5e29338c7baa4c903e0e96fd2fcaf0d43a6ae417bf369e63b422b"
+    },
+    {
+      "id": "ONE_NATAL_TWO_SEASONS",
+      "status": "PARTIAL",
+      "relationshipRows": 13,
+      "sha256": "6153c73860f412c5771c645907ce43942711de1f939f1b59fe449ccd15ce8704"
+    },
+    {
+      "id": "DST_GAP",
+      "status": "NATAL_UNAVAILABLE",
+      "relationshipRows": 0,
+      "sha256": "00317e2f298dc2ea3deb969203745165cf05c5247b3301d2589c1028ca5b3e7b"
+    },
+    {
+      "id": "DST_FOLD",
+      "status": "NATAL_UNAVAILABLE",
+      "relationshipRows": 0,
+      "sha256": "9e154338f415aa33ad03ca4156c34b66fbd5b9c43f8d7bcb9f5a5468b2909317"
+    },
+    {
+      "id": "UNKNOWN_TIME",
+      "status": "NATAL_UNAVAILABLE",
+      "relationshipRows": 0,
+      "sha256": "6e028f252b6fa451643cbab3a2d97189e91b936a0134fea45723bdc49c24e1ee"
+    },
+    {
+      "id": "LEAP_SOLAR",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "ccf03996d297c0f0b36ac7ba8436f30763fdc893c95c08354e2d5891f3bf7cd2"
+    },
+    {
+      "id": "LEAP_LUNAR",
+      "status": "PARTIAL",
+      "relationshipRows": 11,
+      "sha256": "f9b1c1e67e5faad74dd2ec1cbd791aa22e0a78f9f71d63036e57e6068476964d"
+    },
+    {
+      "id": "PARTIAL_FUTURE_RANGE",
+      "status": "PARTIAL",
+      "relationshipRows": 43,
+      "sha256": "bd2095d5a80decf7c8d49ff41b873f228660bd4079afde93c4ef1298df960ce8"
+    },
+    {
+      "id": "MAX_RANGE",
+      "status": "PARTIAL",
+      "relationshipRows": 571,
+      "sha256": "6742c05cf4a93ffffa72d347e89b5d4dfff0b06db71ded26f22f3cbd7f7f4a3b"
+    },
+    {
+      "id": "MAX_RANGE_COMPLETE",
+      "status": "AVAILABLE",
+      "relationshipRows": 562,
+      "sha256": "282cbe6af999c0325919689d69a1cd4028414ea1c7daec5127f19a3527bca5b9"
+    },
+    {
+      "id": "OVERSIZE_RANGE",
+      "status": "LIMIT_EXCEEDED",
+      "relationshipRows": 0,
+      "sha256": "f8387f2929acf95d00d4c58b46e2084f6248e0dd1ef97f775c35929afd5b4db9"
+    }
+  ]
+}

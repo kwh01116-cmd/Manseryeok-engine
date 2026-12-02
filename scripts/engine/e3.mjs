@@ -1,4 +1,4 @@
-import { E2_CORE_SELECTION, E2_SELECTION, loadEngineE2, validateE2Selection } from './e2.mjs';
+import { createEngineE2, E2_CORE_SELECTION, E2_SELECTION, loadEngineE2, validateE2Selection } from './e2.mjs';
 import { evaluatePatternRulesV1, PATTERN_RULES_POLICY_ID, PATTERN_RULES_VERSION } from '../../dist/e3/patternRulesV1.js';
 
 export const E3_CORE_SELECTION = Object.freeze({
@@ -78,7 +78,14 @@ function project(e2, selection) {
 }
 
 export async function loadEngineE3({ dataDirectory }) {
-  const engine = await loadEngineE2({ dataDirectory });
+  return withEngineE2(await loadEngineE2({ dataDirectory }));
+}
+
+export function createEngineE3(loaded) {
+  return withEngineE2(createEngineE2(loaded));
+}
+
+function withEngineE2(engine) {
   return Object.freeze({ calculate(birth, selection) {
     validateE3Selection(selection);
     return project(engine.calculate(birth, selection.e2), selection);

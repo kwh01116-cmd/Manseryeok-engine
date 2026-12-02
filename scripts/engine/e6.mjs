@@ -1,4 +1,4 @@
-import { E5_SELECTION, hasExactDataFields, loadEngineE5, validateE5Selection } from './e5.mjs';
+import { createEngineE5, E5_SELECTION, hasExactDataFields, validateE5Selection } from './e5.mjs';
 import { validateApiOnlyServerRequest } from '../server/engine.mjs';
 import { loadServerApiOnlyDataPack } from '../server-data/load.mjs';
 import { createE6TimeResolver, validateE6Query, validateIssuedE6TimeContext } from './e6-context.mjs';
@@ -13,6 +13,7 @@ export const E6_SELECTION = Object.freeze({
   profileId: E6_PROFILE_ID, version: '0.1.0', relationPolicyId: E6_RELATION_POLICY, e5: E5_SELECTION,
 });
 const maxRows = 8192;
+const issued = new WeakSet();
 const scopes = Object.freeze({
   relationshipRowsPerResponse: maxRows,
   effects: ['NATAL_RANKING_UNCHANGED', 'ASSOCIATION_ONLY', 'TRANSFORMATION_AND_ROOT_DAMAGE_UNEVALUATED', 'NO_EVENT_PREDICTION'],
@@ -20,6 +21,10 @@ const scopes = Object.freeze({
 });
 
 function check(condition, code) { if (!condition) throw new RangeError(code); }
+
+export function assertIssuedE6Result(result) {
+  check(issued.has(result), 'ISSUED_E6_RESULT_REQUIRED');
+}
 
 export function e6RelationshipLimit(count) {
   return count > maxRows ? { reasonCode: 'RELATIONSHIP_ROWS', limit: maxRows, actual: count } : null;
@@ -217,13 +222,16 @@ function project(e5, temporal, request) {
 
 /** E6 accepts an explicit birth/query request and owns both issuance steps. */
 export async function loadEngineE6({ dataDirectory }) {
-  const [engine, data] = await Promise.all([loadEngineE5({ dataDirectory }), loadServerApiOnlyDataPack({ directory: dataDirectory })]);
+  const data = await loadServerApiOnlyDataPack({ directory: dataDirectory });
+  const engine = createEngineE5(data);
   const time = createE6TimeResolver(data);
-  return Object.freeze({ calculate(request) {
+  return Object.freeze({ dataPackIdentity: data.apiOnlyIdentity, calculate(request) {
     validateE6Request(request);
     const e5 = engine.calculate(request.birth, request.selection.e5);
     const temporal = time.query({ existing: e5.e3.e2.existing, query: request.query,
       clockPolicyId: request.clockPolicyId, dayun: request.dayun });
-    return project(e5, temporal, request);
+    const result = project(e5, temporal, request);
+    issued.add(result);
+    return result;
   } });
 }
